@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run standalone unit tests (fail on ResourceWarning)
+        run: python3 -W error::ResourceWarning -m unittest test_standalone.py -v
+
+      - name: Smoke test X12 835 Safe Harbor scrub + Post-June-2026 $15 estimator
+        run: |
+          python3 nsa_safe_harbor.py \
+            --input examples/sample_x12_835_synthetic_phi.edi \
+            --output /tmp/scrubbed_835.edi \
+            --format md
+          python3 nsa_safe_harbor.py \
+            --input examples/sample_x12_835_synthetic_phi.edi \
+            --format json > /tmp/estimate.json
+          python3 -c '
+          import json
+          d = json.load(open("/tmp/estimate.json"))
+          assert d["safe_harbor"]["audit"]["passed"] is True
+          assert d["safe_harbor"]["audit"]["baa_required"] is False
+          assert d["estimator"]["fee_splitting_prohibited"] is True
+          assert d["estimator"]["provider_state"] == "NY"
+          assert d["estimator"]["eligible_lines"] == 4
+          assert d["estimator"]["excluded_lines"] == 1
+          txt = open("/tmp/scrubbed_835.edi").read()
+          for phi in ("VALENZUELA", "900-12-3456", "03601", "19300511", "maria.synthetic@example.invalid"):
+              assert phi not in txt, f"PHI leak: {phi}"
+          assert "AGE90PLUS" in txt and "N4**NH*000~" in txt
+          '
