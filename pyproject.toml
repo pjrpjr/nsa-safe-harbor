@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nsa-safe-harbor"
+version = "1.0.0"
+description = "Zero-dependency auditable HIPAA 45 CFR 164.514(b)(2) Safe Harbor X12 835/837P local de-identifier and post-June-2026 $15 NSA-IDR estimator"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["hipaa", "safe-harbor", "x12-835", "x12-837", "nsa-idr", "healthcare", "rcm"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Healthcare Industry",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+[project.urls]
+Homepage = "https://pjrpjr.github.io/nsa-safe-harbor/"
+Repository = "https://github.com/pjrpjr/nsa-safe-harbor"
+Issues = "https://github.com/pjrpjr/nsa-safe-harbor/issues"
+
+[project.scripts]
+nsa-safe-harbor = "nsa_safe_harbor:main"
+
+[tool.setuptools]
+py-modules = ["nsa_safe_harbor"]
