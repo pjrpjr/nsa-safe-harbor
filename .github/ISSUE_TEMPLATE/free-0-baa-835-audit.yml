@@ -1,0 +1,90 @@
+name: "Free 0-BAA Safe Harbor 835 Audit (Post-June-2026 $15 / 50-Item)"
+description: "30-second zero-PHI intake for OON claim backlog sizing, 90-day cooling-off batch optimization, and state fee-splitting check"
+title: "[0-BAA 835 Audit] "
+labels:
+  - "free-0-baa-audit"
+  - "enterprise-rcm-edition"
+  - "enterprise-inquiry"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Free 0-BAA Safe Harbor 835 Sizing Audit (`45 CFR §164.514(b)(2)`)
+        - **CRITICAL HIPAA ZERO-PHI RULE**: **NEVER** paste or attach raw X12 835/837 files, patient names, DOBs, ZIP codes, SSNs, MRNs, or claim IDs into GitHub Issues.
+        - **0-BAA Architecture**: Initial sizing runs strictly on aggregate volume inputs or files locally verified `0 PHI leaks` (`exit 0`) via `nsa_safe_harbor.py` before any private transfer.
+
+  - type: dropdown
+    id: specialty
+    attributes:
+      label: "Clinical Specialty / RCM Segment"
+      description: "Primary out-of-network (OON) specialty or revenue cycle group."
+      options:
+        - "Emergency Medicine (ER)"
+        - "Anesthesiology / CRNA"
+        - "Pathology / Clinical Laboratory"
+        - "Radiology / Diagnostic Imaging"
+        - "Hospital-Based Multi-Specialty Group"
+        - "Specialty RCM / White-Label Billing Partner"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: provider_state
+    attributes:
+      label: "Primary Payee State (State Fee-Splitting Compliance Check)"
+      description: "Identifies statutory percentage-of-recovery fee-splitting bans vs. fixed-tiered batch fee guardrails."
+      options:
+        - "NY — New York (N.Y. Educ. Law § 6530(19) Fixed-Tier Guard)"
+        - "CA — California (Cal. Bus. & Prof. Code § 650 Fixed-Tier Guard)"
+        - "FL — Florida (Fla. Stat. § 456.054 Fixed-Tier Guard)"
+        - "IL — Illinois (225 ILCS 60/22.2 Fixed-Tier Guard)"
+        - "NJ — New Jersey (N.J.A.C. 13:35-6.17 Fixed-Tier Guard)"
+        - "MI — Michigan (MCL 333.16221(d)(ii) Fixed-Tier Guard)"
+        - "TX — Texas"
+        - "PA — Pennsylvania"
+        - "GA — Georgia"
+        - "OH — Ohio"
+        - "Other U.S. State / Multi-State Group"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: monthly_oon_volume
+    attributes:
+      label: "Estimated Monthly OON Claim Volume"
+      description: "Approximate monthly out-of-network claims potentially eligible for Federal NSA IDR ($15 fee / 50-item batching)."
+      options:
+        - "< 250 OON claims / month"
+        - "250 – 1,000 OON claims / month"
+        - "1,000 – 5,000 OON claims / month"
+        - "5,000+ OON claims / month"
+    validations:
+      required: true
+
+  - type: input
+    id: org_routing
+    attributes:
+      label: "Organization / Role / Private Routing Handle (Optional — NO PHI)"
+      description: "Optional group/RCM role and preferred non-PHI reply channel."
+      placeholder: "e.g., RCM Director @ Regional ER Group — reply with private transfer instructions"
+    validations:
+      required: false
+
+  - type: textarea
+    id: audit_context
+    attributes:
+      label: "Aggregate Actuarial Context (STRICTLY ZERO PHI)"
+      description: "Optional non-PHI summary (e.g., ERISA vs. fully-insured payer share, 90-day cooling-off priorities, or white-label CMS Bulk CSV inquiry)."
+      placeholder: "e.g., ~70% ERISA self-funded payers; interested in 90-day cooling-off batch planner & fixed-tier fee quote."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: zero_phi_confirmation
+    attributes:
+      label: "HIPAA Safe Harbor Zero-PHI & Fee-Splitting Confirmation"
+      options:
+        - label: "ZERO-PHI CONFIRMATION (45 CFR §164.514(b)(2)): I confirm this GitHub Issue contains ZERO Protected Health Information (no patient names, DOBs, ZIPs, SSNs, MRNs, claim IDs, or raw 835/837 files)."
+          required: true
+        - label: "I understand the Free 0-BAA Safe Harbor 835 Sizing Audit models post-June-2026 ($15 fee / 50-item cap / 90-day cooling-off) recovery EV and enforces compliant fixed-tiered batch pricing where state fee-splitting restrictions apply."
+          required: true

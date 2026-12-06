@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Live Zero-BAA 835 Scrubber & $15 IDR Calculator (Zero Install)"
+    url: "https://pjrpjr.github.io/nsa-safe-harbor/"
+    about: "Preview HIPAA 45 CFR §164.514(b)(2) X12 835 scrubbing, state fee-splitting guardrails, and $15/50-item batch ROI locally."
+  - name: "Sovereign Proof Hub & Ed25519 Certificate Verifier"
+    url: "https://pjrpjr.github.io/"
+    about: "Explore all 4 Sovereign Proof tools, verified 2026 benchmarks, and the pure-JS Ed25519 / SHA-256 certificate inspector."
